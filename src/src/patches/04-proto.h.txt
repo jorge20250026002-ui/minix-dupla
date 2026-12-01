@@ -1,0 +1,7 @@
+Arquivo: /usr/src/minix/servers/pm/proto.h
+
+No bloco de declarações de misc.c, depois de do_getprocnr, adicionar:
+
+int do_getprocnr(void);
+int do_getactiveprocs(void);                    <-- NOVA
+int do_getepinfo(void);
