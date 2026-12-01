@@ -1,0 +1,6 @@
+Arquivo: /usr/src/minix/lib/libc/sys/Makefile.inc  (linha 22)
+
+Adicionar get_active_proc_list.c à lista SRCS, antes da barra invertida final:
+
+-	sync.c syscall.c sysuname.c truncate.c umask.c unlink.c write.c \
++	sync.c syscall.c sysuname.c truncate.c umask.c unlink.c write.c get_active_proc_list.c \  
