@@ -1,0 +1,11 @@
+Arquivo: /usr/src/minix/include/minix/callnr.h
+
+1) Depois da linha de PM_GETSYSINFO, adicionar:
+
+#define PM_GETSYSINFO		(PM_BASE + 47)
+#define PM_GETACTIVEPROCS	(PM_BASE + 48)      <-- NOVA
+
+2) Aumentar o total de chamadas do PM (de 48 para 49):
+
+-#define NR_PM_CALLS		48	/* highest number from base plus one */
++#define NR_PM_CALLS		49	/* highest number from base plus one */
