@@ -1,0 +1,7 @@
+Arquivo: /usr/src/minix/servers/pm/table.c
+
+Na tabela call_vec, depois da entrada de PM_GETPROCNR, adicionar:
+
+CALL(PM_GETPROCNR)	= do_getprocnr,		/* getprocnr(2) */
+CALL(PM_GETACTIVEPROCS)	= do_getactiveprocs,    <-- NOVA
+CALL(PM_GETSYSINFO)	= do_getsysinfo		/* getsysinfo(2) */
