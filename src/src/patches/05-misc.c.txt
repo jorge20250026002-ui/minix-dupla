@@ -1,0 +1,31 @@
+Arquivo: /usr/src/minix/servers/pm/misc.c
+
+Adicionar a função abaixo no FINAL do arquivo (depois de do_getrusage):
+
+int do_getactiveprocs(void)
+{
+  pid_t list[NR_PROCS];
+  int i, n, r;
+
+  n = 0;
+  for (i = 0; i < NR_PROCS; i++) {
+    if ((mproc[i].mp_flags & IN_USE) &&
+        !(mproc[i].mp_flags & ZOMBIE)) {
+      list[n] = mproc[i].mp_pid;
+      n++;
+    }
+  }
+
+  if (n > m_in.m_lc_pm_getprocs.max)
+    n = m_in.m_lc_pm_getprocs.max;
+  if (n < 0)
+    return EINVAL;
+
+  r = sys_datacopy(SELF, (vir_bytes) list, who_e,
+    (vir_bytes) m_in.m_lc_pm_getprocs.buf,
+    (vir_bytes) (n * sizeof(pid_t)));
+  if (r != OK)
+    return r;
+
+  return n;
+}
