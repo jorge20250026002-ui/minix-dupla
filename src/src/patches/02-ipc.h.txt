@@ -1,0 +1,16 @@
+Arquivo: /usr/src/minix/include/minix/ipc.h
+
+1) Logo depois de _ASSERT_MSG_SIZE(mess_lc_pm_sysuname);, adicionar a struct
+   da mensagem (payload de 56 bytes: 8 de campos + 48 de padding):
+
+typedef struct {
+	vir_bytes buf;
+	int max;
+	uint8_t padding[48];
+} mess_lc_pm_getprocs;
+_ASSERT_MSG_SIZE(mess_lc_pm_getprocs);
+
+2) Dentro da union da "message", depois de m_lc_pm_waitpid, adicionar:
+
+	mess_lc_pm_waitpid	m_lc_pm_waitpid;
+	mess_lc_pm_getprocs	m_lc_pm_getprocs;       <-- NOVA
