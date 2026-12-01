@@ -1,7 +1,7 @@
 # Explorando o MINIX 3: System Call `get_active_proc_list()`
 
 Trabalho de Sistemas Operacionais, UERN.
-**Dupla:** Jorge [sobrenome] e Ferdinando [sobrenome]
+**Dupla:** Jorge Augusto e Ferdinando Felix
 
 ## Sobre o trabalho
 
